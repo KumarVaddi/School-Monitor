@@ -56,6 +56,7 @@ All school-owned collections carry `schoolId` (indexed, first in every compound 
 | **Teacher** | schoolId, userId→SchoolUser, name, employeeId, phone, qualification | unique (schoolId, userId) |
 | **TeacherAssignment** | schoolId, academicYearId, teacherId, classId, sectionId, subjectId (`null` = all subjects) | unique (school, year, teacher, section, subject) |
 | **Student** | schoolId, academicYearId, classId, sectionId, name, admissionNo, rollNo, dateOfBirth, gender, address, status | unique (schoolId, admissionNo); (school, year, class, section, status) |
+| **StudentFee** | schoolId, studentId, academicYearId, items[] `{ kind school/activity, name, amount }`, discount, total, paid, payments[] `{ amount, date, method, reference, note, recordedBy, cancelledAt, cancelReason }` | unique (school, student, year); whole rupees; payments embedded so recording one is a single atomic update, and are cancelled rather than deleted |
 | **Guardian** | schoolId, studentId, name, relation, phone (E.164), alternatePhone, email, isPrimary | (schoolId, studentId), (schoolId, phone) |
 | **NotificationPreference** | schoolId, guardianId, studentId, consentStatus `pending/granted/withdrawn`, consentSource, consentAt, consentRecordedBy, withdrawnAt, channels `{sms, whatsapp}`, includeAlternatePhone | unique (schoolId, guardianId) |
 | **DailyAssignment** | schoolId, academicYearId, date `YYYY-MM-DD`, classId, sectionIds[], subjects[**AssignmentSubject**], attachments[], channels[], status `draft/published`, createdBy, publishedBy/At | (school, date, class), (school, sectionIds, date), (school, status, date) |
@@ -75,6 +76,7 @@ Phone numbers are normalised to E.164 (`+91XXXXXXXXXX`; 10 digits starting 6–9
 | Academic years, classes, sections, subjects | | ✅ | read |
 | Teachers & class/subject assignments | | ✅ | |
 | Students, guardians, consent, Excel import | | ✅ | read-only, own sections, masked phones |
+| Fees, payments and payment history | | ✅ | activity names only |
 | Create / edit / delete **draft** daily work | | ✅ any | ✅ own, only assigned section+subject |
 | Publish & send | | ✅ | ✅ (same scope check) |
 | View daily work & per-student delivery | | ✅ all | ✅ own + published for own sections |
@@ -123,8 +125,12 @@ All responses are `{ data }` or `{ error: { code, message, details? } }`. Lists 
 | `GET/POST /api/teachers`, `PATCH /:id` | admin | Teachers (PATCH also resets password / deactivates) |
 | `POST /api/teacher-assignments`, `DELETE /:id` | admin | `{ teacherId, classId, sectionIds[], subjectIds[] }` (empty = all subjects) |
 | `GET /api/students?q&classId&sectionId&status&consent` | admin, teacher | List |
-| `POST /api/students` | admin | Student + `guardians[]` with `preference` |
+| `POST /api/students` | admin | Student + `guardians[]` with `preference`, optional `fees` |
 | `GET/PATCH/DELETE /api/students/:id` | admin (GET: teacher) | Detail incl. guardians, consent, recent messages |
+| `GET /api/fees?q&classId&sectionId&status` | admin | Fee position per student + totals |
+| `GET/PUT /api/students/:id/fees` | admin | Fees, activities, discount, payment history |
+| `POST /api/students/:id/fees/payments` | admin | Record a payment (never more than the pending fee) |
+| `POST /api/students/:id/fees/payments/:paymentId/cancel` | admin | `{ reason }` → cancel a wrong payment |
 | `POST /api/students/:id/guardians` | admin | Add guardian |
 | `PATCH/DELETE /api/guardians/:id` | admin | Edit / remove guardian |
 | `PUT /api/guardians/:id/preference` | admin | Consent & channel preferences |
