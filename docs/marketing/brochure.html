@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SchoolConnect — Product Brochure</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --b50:#eef2ff; --b100:#e0e7ff; --b200:#c7d2fe; --b500:#6366f1; --b600:#4f46e5; --b700:#4338ca; --b900:#312e81;
+    --v600:#7c3aed; --ink:#0f172a; --body:#334155; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc;
+    --green:#059669; --amber:#d97706; --sky:#0284c7; --violet:#7c3aed;
+  }
+  html, body { font-family: "Segoe UI", "Inter", Arial, sans-serif; color: var(--body); font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; padding: 18mm 18mm 20mm; }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3, h4 { color: var(--ink); line-height: 1.2; }
+  h2 { font-size: 22pt; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 3mm; }
+  h3 { font-size: 12pt; font-weight: 650; margin-bottom: 1.5mm; }
+  p.lead { font-size: 11.5pt; color: var(--muted); max-width: 150mm; margin-bottom: 8mm; }
+  .eyebrow { font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--b600); margin-bottom: 2.5mm; }
+  .new { display:inline-block; background: linear-gradient(90deg,#f59e0b,#f97316); color:#fff; font-size:7.5pt; font-weight:700; letter-spacing:.08em; padding: .6mm 2.2mm; border-radius: 10mm; vertical-align: middle; margin-left: 2mm; }
+  .footer { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: #94a3b8; border-top: 1px solid var(--line); padding-top: 3mm; }
+  .logo { display: inline-flex; align-items: center; gap: 3mm; font-weight: 700; font-size: 15pt; color: var(--ink); letter-spacing: -0.01em; }
+  .logo span { color: var(--b600); }
+  .logo svg { width: 11mm; height: 11mm; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; }
+  .card { border: 1px solid var(--line); border-radius: 4mm; padding: 5mm; background: #fff; }
+  .card.soft { background: var(--soft); }
+  .icon { width: 9mm; height: 9mm; border-radius: 2.5mm; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 3mm; color: #fff; }
+  .icon svg { width: 5mm; height: 5mm; }
+  .i-brand { background: linear-gradient(135deg, var(--b500), var(--v600)); }
+  .i-green { background: linear-gradient(135deg, #10b981, #0d9488); }
+  .i-amber { background: linear-gradient(135deg, #f59e0b, #f97316); }
+  .i-sky { background: linear-gradient(135deg, #0ea5e9, #06b6d4); }
+  .i-violet { background: linear-gradient(135deg, #8b5cf6, #d946ef); }
+  ul.ticks { list-style: none; }
+  ul.ticks li { position: relative; padding-left: 6mm; margin-bottom: 1.8mm; }
+  ul.ticks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--b100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/2.4mm no-repeat; }
+  .small { font-size: 9pt; color: var(--muted); }
+
+  /* Cover */
+  .cover { padding: 0; background: radial-gradient(120mm 120mm at 85% 10%, rgba(124,58,237,.55), transparent 70%), radial-gradient(140mm 140mm at 0% 100%, rgba(99,102,241,.55), transparent 70%), linear-gradient(160deg, #1e1b4b, #312e81 55%, #3730a3); color: #e0e7ff; }
+  .cover .inner { padding: 20mm 20mm; height: 100%; display: flex; flex-direction: column; }
+  .cover .logo { color: #fff; font-size: 17pt; }
+  .cover .logo span { color: var(--b200); }
+  .cover h1 { color: #fff; font-size: 38pt; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-top: 30mm; max-width: 150mm; }
+  .cover h1 em { font-style: normal; background: linear-gradient(90deg, #a5b4fc, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cover .sub { font-size: 13.5pt; color: #c7d2fe; margin-top: 7mm; max-width: 140mm; line-height: 1.5; }
+  .pills { display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 9mm; }
+  .pill { border: 1px solid rgba(199,210,254,.35); background: rgba(255,255,255,.08); color: #fff; border-radius: 10mm; padding: 1.6mm 4mm; font-size: 9.5pt; }
+  .cover .stats { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .stat { background: rgba(255,255,255,.08); border: 1px solid rgba(199,210,254,.22); border-radius: 4mm; padding: 5mm 4mm; }
+  .stat b { display: block; color: #fff; font-size: 19pt; font-weight: 800; letter-spacing: -0.02em; }
+  .stat span { font-size: 8.8pt; color: #c7d2fe; line-height: 1.35; display: block; margin-top: 1mm; }
+  .cover .tag { margin-top: 8mm; font-size: 9pt; color: #a5b4fc; display: flex; justify-content: space-between; }
+
+  /* Problem / solution */
+  .ps { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 5mm; overflow: hidden; border: 1px solid var(--line); margin-bottom: 9mm; }
+  .ps > div { padding: 6mm; }
+  .ps .before { background: #fff7ed; }
+  .ps .after { background: var(--b50); }
+  .ps h3 { margin-bottom: 3mm; }
+  .ps ul { list-style: none; }
+  .ps li { padding-left: 5.5mm; position: relative; margin-bottom: 2mm; font-size: 10pt; }
+  .ps .before li::before { content: "✕"; position: absolute; left: 0; color: #ea580c; font-weight: 700; }
+  .ps .after li::before { content: "✓"; position: absolute; left: 0; color: var(--b600); font-weight: 700; }
+
+  /* Workflow */
+  .flow { position: relative; }
+  .step { display: grid; grid-template-columns: 13mm 1fr; gap: 4mm; position: relative; padding-bottom: 4.2mm; }
+  .step::before { content: ""; position: absolute; left: 6.3mm; top: 13mm; bottom: 0; width: .5mm; background: var(--line); }
+  .step:last-child::before { display: none; }
+  .num { width: 13mm; height: 13mm; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12pt; position: relative; z-index: 1; }
+  .step .body { border: 1px solid var(--line); border-radius: 3.5mm; padding: 3.2mm 4.5mm; background: #fff; }
+  .step .body h3 { display: flex; align-items: center; gap: 2.5mm; font-size: 11.5pt; margin-bottom: 1mm; }
+  .who { font-size: 7.5pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 10mm; padding: .4mm 2.2mm; }
+  .w-platform { background: #f5f3ff; color: var(--violet); }
+  .w-admin { background: var(--b50); color: var(--b700); }
+  .w-teacher { background: #f0f9ff; color: var(--sky); }
+  .w-auto { background: #fffbeb; color: var(--amber); }
+  .w-parent { background: #ecfdf5; color: var(--green); }
+  .step .body p { font-size: 9.6pt; }
+
+  /* Phone */
+  .phone { width: 62mm; border-radius: 9mm; background: #0f172a; padding: 3mm; box-shadow: 0 6mm 14mm rgba(49,46,129,.25); }
+  .screen { background: #e5ddd5; border-radius: 6.5mm; overflow: hidden; }
+  .wa-top { background: #075e54; color: #fff; padding: 3mm 4mm; font-size: 9pt; font-weight: 600; display: flex; align-items: center; gap: 2.5mm; }
+  .wa-top i { width: 6.5mm; height: 6.5mm; border-radius: 50%; background: linear-gradient(135deg, var(--b500), var(--v600)); display: inline-block; }
+  .wa-top small { display: block; font-weight: 400; font-size: 7pt; opacity: .8; }
+  .bubble { background: #fff; margin: 4mm 3.5mm 5mm; border-radius: 0 3mm 3mm 3mm; padding: 3mm 3.5mm; font-size: 8.4pt; line-height: 1.45; color: #111827; box-shadow: 0 .4mm .8mm rgba(0,0,0,.1); }
+  .bubble a { color: #0b7bd6; text-decoration: none; }
+  .bubble .time { text-align: right; font-size: 6.8pt; color: #6b7280; margin-top: 1mm; }
+  .bubble .time b { color: #34b7f1; }
+
+  /* Status strip */
+  .status { display: flex; gap: 2mm; flex-wrap: wrap; margin-top: 3mm; }
+  .chip { font-size: 8.3pt; border-radius: 10mm; padding: .8mm 3mm; font-weight: 600; }
+  .c-pend { background: #f1f5f9; color: #475569; }
+  .c-sent { background: #e0f2fe; color: #0369a1; }
+  .c-del { background: #dcfce7; color: #15803d; }
+  .c-read { background: var(--b100); color: var(--b700); }
+  .c-fail { background: #fee2e2; color: #b91c1c; }
+  .c-skip { background: #fef3c7; color: #92400e; }
+
+  /* Fee mock */
+  .mock { border: 1px solid var(--line); border-radius: 4mm; overflow: hidden; background: #fff; box-shadow: 0 3mm 8mm rgba(15,23,42,.06); }
+  .mock .bar { background: var(--soft); border-bottom: 1px solid var(--line); padding: 2.5mm 4mm; font-size: 8.5pt; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; padding: 4mm; }
+  .kpi { border: 1px solid var(--line); border-radius: 3mm; padding: 2.5mm 3mm; }
+  .kpi span { font-size: 7.8pt; color: var(--muted); display: block; }
+  .kpi b { font-size: 12pt; color: var(--ink); }
+  .kpi.g b { color: var(--green); } .kpi.a b { color: var(--amber); }
+  table.t { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+  table.t th { text-align: left; font-weight: 600; color: var(--muted); font-size: 7.6pt; text-transform: uppercase; letter-spacing: .05em; padding: 2mm 4mm; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--soft); }
+  table.t td { padding: 2mm 4mm; border-bottom: 1px solid var(--line); color: var(--ink); }
+  table.t tr:last-child td { border-bottom: 0; }
+  .r { text-align: right; }
+  .badge { font-size: 7.4pt; font-weight: 700; border-radius: 10mm; padding: .4mm 2.2mm; }
+  .b-paid { background: #dcfce7; color: #15803d; } .b-part { background: #fef3c7; color: #92400e; } .b-due { background: #fee2e2; color: #b91c1c; }
+
+  /* Backup row */
+  .dest { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0 2mm; }
+  .dest div { border: 1px solid var(--line); border-radius: 3mm; padding: 3mm; text-align: center; font-size: 8.8pt; background: #fff; }
+  .dest b { display: block; color: var(--ink); font-size: 9.5pt; margin-bottom: .5mm; }
+
+  /* Roles table */
+  table.roles { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 9.2pt; border: 1px solid var(--line); border-radius: 4mm; overflow: hidden; }
+  table.roles th { background: var(--b900); color: #fff; font-weight: 600; padding: 2.6mm 3mm; text-align: center; font-size: 8.8pt; }
+  table.roles th:first-child { text-align: left; }
+  table.roles td { padding: 2.2mm 3mm; border-top: 1px solid var(--line); text-align: center; }
+  table.roles td:first-child { text-align: left; color: var(--ink); }
+  table.roles tr:nth-child(even) td { background: var(--soft); }
+  .y { color: var(--b600); font-weight: 800; }
+  .p { color: var(--muted); font-size: 8pt; }
+
+  /* CTA */
+  .cta { margin-top: 8mm; border-radius: 6mm; padding: 8mm 9mm; color: #e0e7ff; background: radial-gradient(90mm 70mm at 100% 0%, rgba(217,70,239,.45), transparent 70%), linear-gradient(135deg, #312e81, #4338ca); display: grid; grid-template-columns: 1.3fr 1fr; gap: 8mm; align-items: center; }
+  .cta h2 { color: #fff; font-size: 20pt; margin-bottom: 2mm; }
+  .cta .contact { background: rgba(255,255,255,.1); border: 1px solid rgba(199,210,254,.3); border-radius: 4mm; padding: 5mm; font-size: 9.6pt; line-height: 1.9; }
+  .cta .contact b { color: #fff; }
+  .steps3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .steps3 .card { padding: 4.5mm; }
+  .steps3 .n { font-size: 20pt; font-weight: 800; color: var(--b200); line-height: 1; margin-bottom: 2mm; }
+  .p6 .card { padding: 3.6mm 4mm; }
+  .p6 h2 { font-size: 20pt; }
+  .p6 table.roles td { padding: 1.6mm 3mm; }
+  .p6 .cta { margin-top: 8mm; padding: 6mm 8mm; }
+  .p6 .steps3 .n { font-size: 16pt; margin-bottom: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- ═════════════ 1. COVER ═════════════ -->
+<section class="page cover">
+  <div class="inner">
+    <div class="logo">
+      <svg viewBox="0 0 64 64"><defs><linearGradient id="g1" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g1)"/><path d="M22 15h20a8 8 0 0 1 8 8v11a8 8 0 0 1-8 8H30l-8 7v-7a8 8 0 0 1-8-8V23a8 8 0 0 1 8-8Z" fill="#fff"/><path d="M31.25 24.2c-2.9-1.9-6.6-2.4-9.75-1.5v11.2c3.15-.9 6.85-.4 9.75 1.5Z" fill="#4f46e5"/><path d="M32.75 24.2c2.9-1.9 6.6-2.4 9.75-1.5v11.2c-3.15-.9-6.85-.4-9.75 1.5Z" fill="#7c3aed"/></svg>
+      School<span>Connect</span>
+    </div>
+
+    <h1>Every parent knows today's homework. <em>Automatically.</em></h1>
+    <p class="sub">SchoolConnect is the all-in-one platform for schools to publish daily homework and classwork, notify every parent by SMS or WhatsApp, track fees and keep school data safely backed up.</p>
+
+    <div class="pills">
+      <span class="pill">Daily work & homework</span>
+      <span class="pill">SMS & WhatsApp alerts</span>
+      <span class="pill">Student & parent records</span>
+      <span class="pill">Fee management · New</span>
+      <span class="pill">Backup & Restore · New</span>
+      <span class="pill">English · Telugu · Hindi</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>2 min</b><span>for a school to register online</span></div>
+      <div class="stat"><b>1 click</b><span>to publish work and notify all parents</span></div>
+      <div class="stat"><b>0</b><span>apps for parents to install</span></div>
+      <div class="stat"><b>AES-256</b><span>encrypted daily backups</span></div>
+    </div>
+    <div class="tag"><span>Product brochure · 2026-27 edition</span><span>schoolconnect</span></div>
+  </div>
+</section>
+
+<!-- ═════════════ 2. WHY ═════════════ -->
+<section class="page">
+  <div class="eyebrow">Why SchoolConnect</div>
+  <h2>Less chasing, more teaching</h2>
+  <p class="lead">Schools still pass homework through diaries, notebooks and busy WhatsApp groups. Messages get lost, parents miss work, and staff spend hours following up. SchoolConnect replaces all of that with one simple, reliable flow.</p>
+
+  <div class="ps">
+    <div class="before">
+      <h3>Without SchoolConnect</h3>
+      <ul>
+        <li>Homework copied into diaries, often incomplete or never seen</li>
+        <li>Crowded WhatsApp groups that expose every parent's number</li>
+        <li>No idea which parents actually received the message</li>
+        <li>Fee records kept in registers and spreadsheets</li>
+        <li>School data at risk if a computer fails or is lost</li>
+      </ul>
+    </div>
+    <div class="after">
+      <h3>With SchoolConnect</h3>
+      <ul>
+        <li>Teachers post each subject's work in under a minute</li>
+        <li>Every parent gets a personal SMS or WhatsApp message</li>
+        <li>Live tracking: sent, delivered and read, per student</li>
+        <li>Fees, discounts and payments recorded in one place</li>
+        <li>Automatic encrypted backups to Google Drive and email</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <div class="icon i-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+      <h3>For school owners</h3>
+      <p class="small">A clear picture of daily work, parent reach and pending fees, with a full activity log of every action.</p>
+    </div>
+    <div class="card">
+      <div class="icon i-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+      <h3>For teachers</h3>
+      <p class="small">One short form for all subjects. They see only their own classes, and parents' numbers stay masked.</p>
+    </div>
+    <div class="card">
+      <div class="icon i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+      <h3>For parents</h3>
+      <p class="small">Today's work arrives on their phone, signed by the school. Nothing to install, no password to remember.</p>
+    </div>
+  </div>
+
+  <div class="card soft" style="margin-top:7mm; display:grid; grid-template-columns: 1fr 1fr; gap: 6mm;">
+    <div>
+      <h3>Built for Indian schools</h3>
+      <ul class="ticks small" style="margin-top:2mm">
+        <li>TRAI DLT-compliant SMS with approved templates and Sender ID</li>
+        <li>Official WhatsApp Business Platform, not personal numbers</li>
+        <li>Telugu and Hindi messages sent as Unicode SMS</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ready on day one</h3>
+      <ul class="ticks small" style="margin-top:2mm">
+        <li>One-click setup of Nursery to 10th with sections</li>
+        <li>Common subjects added in one click</li>
+        <li>Import all students and parents from one Excel sheet</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer"><span>SchoolConnect · Product brochure</span><span>2</span></div>
+</section>
+
+<!-- ═════════════ 3. WORKFLOW ═════════════ -->
+<section class="page">
+  <div class="eyebrow">The complete workflow</div>
+  <h2>From sign-up to every parent's phone</h2>
+  <p class="lead" style="margin-bottom:6mm">Eight simple stages. Everything after "Publish" happens on its own.</p>
+
+  <div class="flow">
+    <div class="step"><div class="num i-violet">1</div><div class="body"><h3>School joins <span class="who w-platform">Platform team</span></h3><p>The school registers online in two minutes. Our team verifies and approves it, and the admin gets a one-time password that must be changed on first sign-in.</p></div></div>
+    <div class="step"><div class="num i-brand">2</div><div class="body"><h3>Guided setup <span class="who w-admin">School admin</span></h3><p>A checklist covers the academic year, classes and sections, subjects, teachers and their assignments, and SMS and WhatsApp settings, mostly in one click.</p></div></div>
+    <div class="step"><div class="num i-brand">3</div><div class="body"><h3>Students, parents & fees <span class="who w-admin">School admin</span></h3><p>Add students one at a time or import an Excel sheet. Record each parent's consent and preferred channel, and set the student's fees.</p></div></div>
+    <div class="step"><div class="num i-sky">4</div><div class="body"><h3>Teacher posts the day's work <span class="who w-teacher">Teacher</span></h3><p>Teachers pick the date, class and sections, then add homework or classwork for each subject with worksheets attached. A preview shows the exact message first.</p></div></div>
+    <div class="step"><div class="num i-amber">5</div><div class="body"><h3>Smart, automatic delivery <span class="who w-auto">Automatic</span></h3><p>Only parents who gave consent are messaged. Failed sends are retried after 1, 5, 15 and 60 minutes, and siblings sharing a phone number get one message, not two.</p></div></div>
+    <div class="step"><div class="num i-green">6</div><div class="body"><h3>Parent receives it <span class="who w-parent">Parent</span></h3><p>A normal SMS or WhatsApp message arrives, with secure links to worksheets that expire automatically. Parents can withdraw consent at any time.</p></div></div>
+    <div class="step"><div class="num i-brand">7</div><div class="body"><h3>Follow up & collect fees <span class="who w-admin">School admin</span> <span class="new">NEW</span></h3><p>The dashboard shows a 7-day delivery trend. Admins resend only the failed messages, export CSV reports, and record fee payments with full payment history.</p></div></div>
+    <div class="step"><div class="num i-amber">8</div><div class="body"><h3>Data protected every day <span class="who w-auto">Automatic</span> <span class="new">NEW</span></h3><p>An encrypted full backup runs every 24 hours, is kept for 7 days and can also go to Google Drive or email. Restore takes one click, with a safety copy made first.</p></div></div>
+  </div>
+
+  <div class="footer"><span>SchoolConnect · Product brochure</span><span>3</span></div>
+</section>
+
+<!-- ═════════════ 4. DAILY WORK ═════════════ -->
+<section class="page">
+  <div class="eyebrow">Core feature</div>
+  <h2>Daily work & parent notifications</h2>
+  <p class="lead">The heart of SchoolConnect: teachers post once, and every parent hears about it on the channel they prefer.</p>
+
+  <div style="display:grid; grid-template-columns: 1fr 66mm; gap: 9mm; align-items:start;">
+    <div>
+      <div class="grid2" style="gap:4mm">
+        <div class="card"><div class="icon i-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>One form, all subjects</h3><p class="small">Homework or classwork for each subject, for one section or several at once.</p></div>
+        <div class="card"><div class="icon i-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 12-9 9a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></div><h3>Worksheets attached</h3><p class="small">PDFs, photos or Word files up to 10 MB, shared through secure links that expire.</p></div>
+        <div class="card"><div class="icon i-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Preview before sending</h3><p class="small">See the exact text, how many parents will get it, and how many SMS parts it uses.</p></div>
+        <div class="card"><div class="icon i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div><h3>Sent only once</h3><p class="small">Double-clicks, resends and two teachers publishing together never send a duplicate.</p></div>
+        <div class="card"><div class="icon i-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Work calendar</h3><p class="small">A monthly calendar shows what was posted each day, for each class and subject.</p></div>
+        <div class="card"><div class="icon i-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>Dashboard & reports</h3><p class="small">Today's numbers and a 7-day trend. Search history, export to CSV and resend failed messages.</p></div>
+      </div>
+
+      <div class="card soft" style="margin-top:5mm">
+        <h3>Live delivery status for every student</h3>
+        <div class="status">
+          <span class="chip c-pend">Pending</span><span class="chip c-sent">Sent</span><span class="chip c-del">Delivered</span><span class="chip c-read">Read</span><span class="chip c-fail">Failed → resend</span><span class="chip c-skip">Skipped, with reason</span>
+        </div>
+        <p class="small" style="margin-top:3mm">Every skipped message gives a clear reason, such as no consent, opted out, channel off or a sibling's number already messaged, so staff know exactly who to follow up with.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="screen">
+          <div class="wa-top"><i></i><div>ABC School<small>Business account</small></div></div>
+          <div class="bubble">
+            Dear Parent,<br>
+            Today's homework for 1st Class - Section A (18-12-2026):<br>
+            • English: Write the letters A to J two times each.<br>
+            • Maths: Worksheet page 14, sums 1–10.<br>
+            • Telugu: అ నుండి ఔ వరకు రాయండి.<br>
+            Worksheet: <a>abcschool.in/f/7Hk2…</a><br>
+            Regards,<br>ABC School.
+            <div class="time">6:42 pm <b>✓✓</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="small" style="text-align:center; margin-top:4mm">Example message. Your school's own name and approved template are used.</p>
+    </div>
+  </div>
+
+  <div class="footer"><span>SchoolConnect · Product brochure</span><span>4</span></div>
+</section>
+
+<!-- ═════════════ 5. NEW: FEES + BACKUP ═════════════ -->
+<section class="page">
+  <div class="eyebrow">What's new</div>
+  <h2>Fee management <span class="new" style="font-size:9pt">NEW</span></h2>
+  <p class="lead" style="margin-bottom:5mm">Know who has paid and who hasn't, without registers or spreadsheets.</p>
+
+  <div style="display:grid; grid-template-columns: 1fr 1.15fr; gap: 7mm; align-items:start;">
+    <ul class="ticks">
+      <li><b>Fees for each student</b> for the academic year, split into school fees and optional activities</li>
+      <li><b>Discounts</b> applied per student, with totals calculated automatically</li>
+      <li><b>Record payments</b> by cash, UPI, card, bank transfer or cheque, with reference and note</li>
+      <li><b>Never overpaid:</b> a payment can't exceed the pending amount</li>
+      <li><b>Cancel, don't delete:</b> a wrong payment is cancelled with a reason, so history is never lost</li>
+      <li><b>Filter</b> by class, section or status: paid, partly paid or pending</li>
+      <li>Teachers see activity names only. Amounts stay with the admin</li>
+    </ul>
+    <div class="mock">
+      <div class="bar"><span>Fees · 2026-2027</span><span style="color:var(--muted); font-weight:400">ABC School</span></div>
+      <div class="kpis">
+        <div class="kpi"><span>Total fees</span><b>₹4,82,000</b></div>
+        <div class="kpi g"><span>Paid</span><b>₹3,15,500</b></div>
+        <div class="kpi a"><span>Pending</span><b>₹1,66,500</b></div>
+      </div>
+      <table class="t">
+        <tr><th>Student</th><th>Class</th><th class="r">Pending</th><th>Status</th></tr>
+        <tr><td>Aarav K.</td><td>1st · A</td><td class="r">₹0</td><td><span class="badge b-paid">Paid</span></td></tr>
+        <tr><td>Diya R.</td><td>1st · A</td><td class="r">₹6,000</td><td><span class="badge b-part">Partly paid</span></td></tr>
+        <tr><td>Rohan S.</td><td>2nd · B</td><td class="r">₹14,500</td><td><span class="badge b-due">Pending</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="small" style="margin-top:2mm; text-align:right">Illustrative screen with sample data.</p>
+
+  <div style="height:1px; background:var(--line); margin: 6mm 0 7mm"></div>
+
+  <h2>Backup & Restore <span class="new" style="font-size:9pt">NEW</span></h2>
+  <p class="lead" style="margin-bottom:4mm">Your school's records are safe, even if a computer is lost or a mistake is made.</p>
+
+  <div class="dest">
+    <div><b>Automatic daily</b>Full backup every 24 hours</div>
+    <div><b>Google Drive</b>Uploaded to the school's own Drive</div>
+    <div><b>Email</b>Sent to the school's inbox</div>
+    <div><b>Download</b>Keep a copy on your own computer</div>
+  </div>
+
+  <div class="grid3" style="margin-top:4mm; gap:4mm">
+    <div class="card"><div class="icon i-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Bank-grade encryption</h3><p class="small">Each backup is encrypted with AES-256 using a key unique to your school. A recovery key opens it on any server.</p></div>
+    <div class="card"><div class="icon i-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div><h3>Verified & complete</h3><p class="small">Includes students, parents, consent, fees, daily work, messages, templates, the activity log, and also files in a full backup. Each part is checksum-verified.</p></div>
+    <div class="card"><div class="icon i-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><h3>Safe one-click restore</h3><p class="small">A safety copy is taken first and the restore is all-or-nothing. Old messages are never re-sent to parents.</p></div>
+  </div>
+
+  <div class="footer"><span>SchoolConnect · Product brochure</span><span>5</span></div>
+</section>
+
+<!-- ═════════════ 6. TRUST + ROLES + CTA ═════════════ -->
+<section class="page p6">
+  <div class="eyebrow">Security & control</div>
+  <h2>Safe by design</h2>
+  <p class="lead" style="margin-bottom:4mm">Built to protect children's and parents' information from the very first line of code.</p>
+
+  <div class="grid3" style="gap:4mm">
+    <div class="card soft"><h3>Each school is separate</h3><p class="small">One school can never see another school's students, work, fees or messages.</p></div>
+    <div class="card soft"><h3>Consent first</h3><p class="small">Parents are messaged only after their consent is recorded, and can opt out at any time.</p></div>
+    <div class="card soft"><h3>Numbers protected</h3><p class="small">Teachers, history and exports show masked numbers such as +91 98XXXXX123.</p></div>
+    <div class="card soft"><h3>Right people, right screens</h3><p class="small">Teachers post only for their own classes and subjects. Admin tools stay with admins.</p></div>
+    <div class="card soft"><h3>Full activity log</h3><p class="small">Sign-ins, changes, consent updates, publishing, payments and exports are all recorded.</p></div>
+    <div class="card soft"><h3>Secure accounts</h3><p class="small">Encrypted passwords and sign-in rate limits. Changing a password signs out every other device.</p></div>
+  </div>
+
+  <h3 style="margin: 5mm 0 2.5mm; font-size:12.5pt">Who does what</h3>
+  <table class="roles">
+    <tr><th>Capability</th><th>School admin</th><th>Teacher</th><th>Parent</th></tr>
+    <tr><td>Set up classes, subjects and teachers</td><td class="y">✓</td><td class="p">view</td><td></td></tr>
+    <tr><td>Manage students, parents and consent</td><td class="y">✓</td><td class="p">own classes, masked</td><td class="p">gives consent</td></tr>
+    <tr><td>Post, preview and publish daily work</td><td class="y">✓</td><td class="y">✓ <span class="p">own subjects</span></td><td></td></tr>
+    <tr><td>Receive homework by SMS / WhatsApp</td><td></td><td></td><td class="y">✓</td></tr>
+    <tr><td>Track delivery, resend failed messages, export</td><td class="y">✓</td><td class="p">own work</td><td></td></tr>
+    <tr><td>Fees, discounts and payments</td><td class="y">✓</td><td class="p">activity names</td><td></td></tr>
+    <tr><td>Backup, restore and activity log</td><td class="y">✓</td><td></td><td></td></tr>
+  </table>
+
+  <div class="cta">
+    <div>
+      <h2>See SchoolConnect in action</h2>
+      <p style="color:#c7d2fe; font-size:10.5pt">Book a free demo and see how a homework message goes from a teacher to every parent in under a minute.</p>
+      <p style="margin-top:4mm; font-size:9.5pt; color:#fff; font-weight:600">Book a demo &nbsp;→&nbsp; Register &nbsp;→&nbsp; Import &nbsp;→&nbsp; Go live</p>
+    </div>
+    <div class="contact">
+      <b>Phone:</b> +91 _____ _____<br>
+      <b>Email:</b> ______________________<br>
+      <b>Website:</b> ____________________<br>
+      <b>Contact person:</b> ______________
+    </div>
+  </div>
+
+  <div class="footer"><span>SchoolConnect · Product brochure</span><span>6</span></div>
+</section>
+
+</body>
+</html>
